@@ -43,9 +43,10 @@ function instalarCamada() {
 #__legenda:empty,#__aula:empty,#__balao:empty{display:none}
 #__aula{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#1f3b57;color:#fff;font:700 12px 'Segoe UI',sans-serif;
  padding:5px 14px;border-radius:999px;z-index:2147483647;pointer-events:none;letter-spacing:.06em;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-#__cursor{position:fixed;left:-60px;top:-60px;width:24px;height:24px;border-radius:50%;background:rgba(239,68,68,.28);
- border:2px solid #ef4444;transform:translate(-50%,-50%);z-index:2147483647;pointer-events:none;transition:transform .12s}
-#__cursor.down{transform:translate(-50%,-50%) scale(.65);background:rgba(239,68,68,.55)}
+#__cursor{position:fixed;left:-60px;top:-60px;width:20px;height:28px;margin:-1px 0 0 -1px;z-index:2147483647;pointer-events:none;
+ transform-origin:2px 2px;transition:transform .1s;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.35))}
+#__cursor svg{display:block;width:100%;height:100%}
+#__cursor.down{transform:scale(.85)}
 #__balao{position:fixed;z-index:2147483647;pointer-events:none;background:#fff;color:#1f2937;border:1px solid #cbd5e1;
  font:15px 'Segoe UI',sans-serif;padding:9px 13px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.2);max-width:460px}
 #__balao::before{content:"⚠ ";color:#f59e0b}`;
@@ -56,6 +57,17 @@ function instalarCamada() {
       document.documentElement.appendChild(d);
     }
     const c = document.getElementById("__cursor");
+    // Seta de mouse comum (branca com contorno preto); a ponta fica na posição do mouse.
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 20 28");
+    const seta = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    seta.setAttribute("d", "M1.5 1.5 L1.5 22 L6.5 17.2 L10 25.5 L13.6 24 L10.1 15.8 L16.8 15.8 Z");
+    seta.setAttribute("fill", "#fff");
+    seta.setAttribute("stroke", "#000");
+    seta.setAttribute("stroke-width", "1.5");
+    seta.setAttribute("stroke-linejoin", "round");
+    svg.appendChild(seta);
+    c.appendChild(svg);
     addEventListener("mousemove", (e) => { c.style.left = e.clientX + "px"; c.style.top = e.clientY + "px"; }, true);
     addEventListener("mousedown", () => c.classList.add("down"), true);
     addEventListener("mouseup", () => c.classList.remove("down"), true);
